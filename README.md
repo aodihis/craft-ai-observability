@@ -39,7 +39,7 @@ AI_OBSERVABILITY_CAPTURE_CONTENT=false
 | Langfuse, self-hosted | `langfuse` | Your Langfuse address |
 | Anvia Lens | `lens` | Your Lens address |
 
-Set `AI_OBSERVABILITY_CAPTURE_CONTENT=true` to also see what was asked and answered.
+Set `AI_OBSERVABILITY_CAPTURE_CONTENT=true` to also see what was asked and answered. With this on, the captured content is also stored in your site's queue, including failed jobs.
 
 ## 3. Create the config file
 
@@ -65,16 +65,6 @@ PHP can't send data in the background by itself, so a worker does it. **Nothing 
 ```sh
 php artisan queue:work --queue=ai-observability
 ```
-
-On a live site, ask your host to keep this command running, for example with Supervisor.
-
-After you change a setting or update the plugin, run:
-
-```sh
-php artisan queue:restart
-```
-
-Then start the worker again if nothing restarts it for you.
 
 ## 5. Check it works
 

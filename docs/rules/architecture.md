@@ -13,7 +13,8 @@
 | `routes/cp.php` | Control panel routes. |
 | `routes/web.php` | Front-end routes. |
 | `database/migrations/` | Migrations, including `Install.php`. |
-| `config/ai-observability.php` | Config file a site can publish. |
+| `config/ai-observability.php` | Default settings. Craft publishes it to the site's `config/craft/`. |
+| `tests/` | `Unit/` and `Integration/` suites. Never shipped. |
 | `resources/templates/` | Control panel templates. |
 | `lang/` | Translations. |
 | `tools/` | Development tooling. Never shipped. |

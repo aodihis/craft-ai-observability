@@ -1,7 +1,7 @@
 php-version = "8.5"
 
 [source]
-paths = ["src", ".mago"]
+paths = ["src", "config", "tests", ".mago"]
 includes = ["vendor"]
 
 [extension-hosts.aodihis]

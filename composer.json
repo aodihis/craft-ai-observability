@@ -5,7 +5,10 @@
     "license": "MIT",
     "require": {
         "php": "^8.5",
-        "craftcms/cms": "^6.0.0-beta.1"
+        "craftcms/cms": "^6.0.0-beta.1",
+        "open-telemetry/sdk": "^1.19",
+        "open-telemetry/exporter-otlp": "^1.7",
+        "laravel/ai": "^1.4"
     },
     "autoload": {
         "psr-4": {
@@ -15,7 +18,8 @@
     "extra": {
         "handle": "ai-observability",
         "name": "AI Observability",
-        "developer": "aodihis"
+        "developer": "aodihis",
+        "class": "aodihis\\craftaiobservability\\Plugin"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
@@ -24,20 +28,27 @@
             "craftcms/plugin-installer": true,
             "yiisoft/yii2-composer": true,
             "php-http/discovery": true,
-            "carthage-software/mago": true
+            "carthage-software/mago": true,
+            "tbachert/spi": false
         }
     },
     "require-dev": {
-        "carthage-software/mago": "^1.51"
+        "carthage-software/mago": "^1.51",
+        "orchestra/testbench": "^11",
+        "phpunit/phpunit": "^12"
     },
     "scripts": {
         "lint": "mago lint --minimum-fail-level note",
         "fmt": "mago fmt",
-        "fmt:check": "mago fmt --check"
+        "fmt:check": "mago fmt --check",
+        "hooks": "git config core.hooksPath .githooks || exit 0",
+        "post-install-cmd": "@hooks",
+        "test": "phpunit"
     },
     "autoload-dev": {
         "psr-4": {
-            "Aodihis\\MagoRules\\": "tools/mago-rules/src/"
+            "Aodihis\\MagoRules\\": "tools/mago-rules/src/",
+            "aodihis\\craftaiobservability\\tests\\": "tests/"
         }
     }
 }

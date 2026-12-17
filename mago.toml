@@ -1,0 +1,8 @@
+php-version = "8.5"
+
+[source]
+paths = ["src", ".mago"]
+includes = ["vendor"]
+
+[extension-hosts.aodihis]
+command = ["php", ".mago/worker.php"]

@@ -1,6 +1,6 @@
 # Code style rules
 
-PHP follows the shared house rules in `tools/lint-rules` (prefix `aodihis/`).
+PHP follows the shared house rules in `tools/mago-rules` (prefix `aodihis/`).
 
 | Rule | What it asks |
 | :--- | :--- |

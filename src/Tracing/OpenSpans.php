@@ -7,6 +7,7 @@ namespace aodihis\craftaiobservability\Tracing;
 use OpenTelemetry\API\Trace\SpanInterface;
 use OpenTelemetry\API\Trace\TracerInterface;
 use OpenTelemetry\Context\Context;
+use OpenTelemetry\SDK\Trace\TracerProviderInterface;
 
 /** Spans waiting for their closing event, keyed `{invocation}` or `{invocation}/...`. */
 class OpenSpans
@@ -17,9 +18,13 @@ class OpenSpans
     /** @var array<string, array<string, string>> */
     private array $identities = [];
 
+    private readonly TracerInterface $tracer;
+
     public function __construct(
-        private readonly TracerInterface $tracer,
-    ) {}
+        private readonly TracerProviderInterface $provider,
+    ) {
+        $this->tracer = $provider->getTracer('aodihis/craft-ai-observability');
+    }
 
     /** @return array<string, string> */
     public function identity(?string $invocationId): array
@@ -78,13 +83,15 @@ class OpenSpans
         unset($this->identities[$invocationId]);
     }
 
-    public function abandonAll(): void
+    /** Exports ended spans. Spans still open, such as an abandoned stream's, are ended first. */
+    public function flush(): void
     {
         foreach (array_reverse(array_keys($this->spans)) as $key) {
             $this->abandon($key);
         }
 
         $this->identities = [];
+        $this->provider->forceFlush();
     }
 
     private function abandon(string $key): void

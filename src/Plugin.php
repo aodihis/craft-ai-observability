@@ -44,9 +44,8 @@ class Plugin extends BasePlugin
             return;
         }
 
-        $this->app->singleton(
-            TracerProvider::class,
-            static fn(Application $app): TracerProvider => new TracerProvider(
+        $this->app->singleton(TraceRecorder::class, static fn(Application $app): TraceRecorder => TraceRecorder::create(
+            new TracerProvider(
                 new BatchSpanProcessor(
                     $app->make(SpanExporterFactory::class)->create($settings),
                     Clock::getDefault(),
@@ -58,10 +57,6 @@ class Plugin extends BasePlugin
                     'deployment.environment.name' => $app->environment(),
                 ])),
             ),
-        );
-
-        $this->app->singleton(TraceRecorder::class, static fn(Application $app): TraceRecorder => TraceRecorder::create(
-            $app->make(TracerProvider::class)->getTracer('aodihis/craft-ai-observability'),
             $app->make(Factory::class),
             $app->make(LoggerInterface::class),
             $settings->captureContent,
@@ -98,9 +93,6 @@ class Plugin extends BasePlugin
             return;
         }
 
-        rescue(function (): void {
-            $this->app->make(TraceRecorder::class)->closeOpenSpans();
-            $this->app->make(TracerProvider::class)->forceFlush();
-        });
+        rescue(fn() => $this->app->make(TraceRecorder::class)->flush());
     }
 }

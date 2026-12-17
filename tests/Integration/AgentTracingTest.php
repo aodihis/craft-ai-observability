@@ -12,6 +12,7 @@ use Illuminate\Contracts\Queue\Job;
 use Illuminate\Queue\Events\JobAttempted;
 use Illuminate\Queue\Jobs\SyncJob;
 use Illuminate\Support\Facades\Http;
+use OpenTelemetry\SDK\Trace\TracerProvider;
 
 final class AgentTracingTest extends IntegrationTestCase
 {
@@ -23,6 +24,11 @@ final class AgentTracingTest extends IntegrationTestCase
         self::assertSame('https://lens.test', $settings->baseUrl);
         self::assertSame('pk-test', $settings->publicKey);
         self::assertTrue($settings->captureContent);
+    }
+
+    public function testKeepsItsTracerProviderOutOfTheContainer(): void
+    {
+        self::assertFalse($this->app->bound(TracerProvider::class));
     }
 
     public function testTracesARealAgentRunAndFlushesWhenTheAppTerminates(): void

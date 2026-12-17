@@ -16,7 +16,7 @@ use Laravel\Ai\Events\StepFailed;
 use Laravel\Ai\Events\StreamingAgent;
 use Laravel\Ai\Events\ToolFailed;
 use Laravel\Ai\Events\ToolInvoked;
-use OpenTelemetry\API\Trace\TracerInterface;
+use OpenTelemetry\SDK\Trace\TracerProviderInterface;
 use Psr\Log\LoggerInterface;
 use Throwable;
 
@@ -46,12 +46,12 @@ class TraceRecorder
     ) {}
 
     public static function create(
-        TracerInterface $tracer,
+        TracerProviderInterface $provider,
         Auth $auth,
         LoggerInterface $logger,
         bool $captureContent = false,
     ): self {
-        $spans = new OpenSpans($tracer);
+        $spans = new OpenSpans($provider);
         $writer = new SpanWriter($captureContent);
         $serializer = new MessageSerializer();
 
@@ -88,9 +88,9 @@ class TraceRecorder
         }
     }
 
-    /** Ends spans whose closing event never came, such as an abandoned stream. */
-    public function closeOpenSpans(): void
+    /** Exports ended spans. Spans still open, such as an abandoned stream's, are ended first. */
+    public function flush(): void
     {
-        $this->spans->abandonAll();
+        $this->spans->flush();
     }
 }

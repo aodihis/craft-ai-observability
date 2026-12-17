@@ -50,7 +50,7 @@ abstract class RecorderTestCase extends TestCase
         $provider = new TracerProvider(new SimpleSpanProcessor(new InMemoryExporter($this->exported)));
 
         return TraceRecorder::create(
-            $provider->getTracer('test'),
+            $provider,
             $auth,
             $logger ?? $this->createStub(LoggerInterface::class),
             $captureContent,

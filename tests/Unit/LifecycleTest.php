@@ -53,7 +53,7 @@ final class LifecycleTest extends RecorderTestCase
 
         try {
             $recorder->record(new PromptingAgent('run', $this->prompt()));
-            $recorder->closeOpenSpans();
+            $recorder->flush();
         } finally {
             $scope->detach();
             $host->end();
@@ -71,7 +71,7 @@ final class LifecycleTest extends RecorderTestCase
 
         $recorder->record(new PromptingAgent('run', $parent));
         $recorder->record(new PromptingAgent('child', $child));
-        $recorder->closeOpenSpans();
+        $recorder->flush();
 
         self::assertSame('42', $this->exported[0]->getAttributes()->get('user.id'));
         self::assertSame('42', $this->exported[1]->getAttributes()->get('user.id'));
@@ -84,7 +84,7 @@ final class LifecycleTest extends RecorderTestCase
         $recorder->record(new PromptingAgent('run', $this->prompt()));
         $recorder->record(new PromptingAgent('run', $this->prompt()));
         $recorder->record(new AgentPrompted('run', $this->prompt(), $this->response('run')));
-        $recorder->closeOpenSpans();
+        $recorder->flush();
 
         self::assertCount(1, $this->exported);
     }
@@ -95,7 +95,7 @@ final class LifecycleTest extends RecorderTestCase
 
         $recorder->record(new StreamingAgent('run', $this->prompt()));
         $recorder->record($this->startingStep('run', 1));
-        $recorder->closeOpenSpans();
+        $recorder->flush();
 
         self::assertCount(2, $this->exported);
         self::assertTrue($this->exported[0]->getAttributes()->get('ai_observability.incomplete'));

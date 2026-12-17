@@ -1,0 +1,29 @@
+{
+    "name": "aodihis/craft-ai-observability",
+    "description": "AI observability for Craft CMS.",
+    "type": "craft-plugin",
+    "license": "MIT",
+    "require": {
+        "php": "^8.5",
+        "craftcms/cms": "^6.0.0-beta.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "aodihis\\craftaiobservability\\": "src/"
+        }
+    },
+    "extra": {
+        "handle": "ai-observability",
+        "name": "AI Observability",
+        "developer": "aodihis"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "craftcms/plugin-installer": true,
+            "yiisoft/yii2-composer": true,
+            "php-http/discovery": true
+        }
+    }
+}

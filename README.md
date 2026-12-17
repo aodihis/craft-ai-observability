@@ -84,3 +84,5 @@ composer fmt        # format
 composer fmt:check  # check formatting only
 composer test       # unit and integration tests
 ```
+
+GitHub Actions runs `composer lint`, `composer fmt:check` and `composer test` on every pull request.

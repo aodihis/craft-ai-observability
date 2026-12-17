@@ -4,15 +4,27 @@
 
 | Path | Holds |
 | :--- | :--- |
-| `src/` | Plugin code. Everything that runs on a site. |
-| `src/Plugin.php` | Entry point. |
+| `src/` | Plugin classes. |
+| `src/Plugin.php` | Entry point and service provider. |
+| `src/Http/Controllers/` | Controllers. |
+| `src/Http/Requests/` | Form requests: validation and authorization of input. |
+| `src/Models/` | Eloquent models. |
+| `src/<Feature>/` | Services and data objects for one feature. |
+| `routes/cp.php` | Control panel routes. |
+| `routes/web.php` | Front-end routes. |
+| `database/migrations/` | Migrations, including `Install.php`. |
+| `config/ai-observability.php` | Config file a site can publish. |
+| `resources/templates/` | Control panel templates. |
+| `lang/` | Translations. |
 | `tools/` | Development tooling. Never shipped. |
 | `docs/` | Decisions and rules. Never shipped. |
+
+Folders are created when their first file needs them. See [decision 0004](../decision/0004-follow-laravel-and-craft-structure.md).
 
 ## Constraints
 
 - This is a Craft plugin, not an application. It runs inside someone else's site.
-- `src/` must not depend on `tools/`, `docs/` or dev dependencies.
+- Shipped code must not depend on `tools/`, `docs/` or dev dependencies.
 - Use Craft's extension points. Don't patch or copy Craft core.
 - Keep `Plugin::boot()` to wiring. Put behaviour in its own classes.
 - Record a decision in [`../decision`](../decision) before adding a new layer, storage engine or external service.

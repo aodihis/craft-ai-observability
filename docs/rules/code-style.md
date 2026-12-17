@@ -21,4 +21,4 @@ composer fmt        # format
 composer fmt:check  # check formatting only
 ```
 
-Run `composer lint` and `composer fmt:check` before committing. Configuration is in `mago.toml` and `.mago/worker.php`.
+The pre-commit hook in `.githooks` runs `composer lint` and the `Unit` test suite. Run `composer fmt:check` yourself before committing. Configuration is in `mago.toml` and `.mago/worker.php`.

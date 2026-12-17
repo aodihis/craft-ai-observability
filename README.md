@@ -39,7 +39,7 @@ AI_OBSERVABILITY_CAPTURE_CONTENT=false
 | Langfuse, self-hosted | `langfuse` | Your Langfuse address |
 | Anvia Lens | `lens` | Your Lens address |
 
-Set `AI_OBSERVABILITY_CAPTURE_CONTENT=true` to also see what was asked and answered.
+Set `AI_OBSERVABILITY_CAPTURE_CONTENT=true` to also see what was asked and answered. With this on, questions and answers are also stored in your site's queue, including failed jobs.
 
 ## 3. Create the config file
 

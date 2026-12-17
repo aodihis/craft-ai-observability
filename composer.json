@@ -5,6 +5,7 @@
     "license": "MIT",
     "keywords": ["craft", "craftcms", "ai", "observability", "opentelemetry", "langfuse", "anvia-lens"],
     "support": {
+        "docs": "https://github.com/aodihis/craft-ai-observability/blob/main/README.md",
         "issues": "https://github.com/aodihis/craft-ai-observability/issues",
         "source": "https://github.com/aodihis/craft-ai-observability"
     },

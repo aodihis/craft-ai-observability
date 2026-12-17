@@ -1,14 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <mask id="ai-observability-cables">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#0891b2">
+  <!-- Each mask cuts the gap where one cable passes under the other. -->
+  <mask id="ai-observability-under-top" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
     <rect width="100" height="100" fill="#fff"/>
-    <g fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round">
-      <path d="M25 37C25 62 47 56 47 78V100"/>
-      <path d="M52 24C52 44 50 52 50 70V100"/>
-      <path d="M75 44C75 64 53 60 53 78V100"/>
-    </g>
-    <circle cx="25" cy="37" r="7"/>
-    <circle cx="52" cy="24" r="9"/>
-    <circle cx="75" cy="44" r="6"/>
+    <path d="M17 24.5h22M17 39.5h22" stroke="#000" stroke-width="5"/>
   </mask>
-  <circle cx="50" cy="50" r="48" fill="#0891b2" mask="url(#ai-observability-cables)"/>
+  <mask id="ai-observability-under-bottom" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+    <rect width="100" height="100" fill="#fff"/>
+    <path d="M61 60.5h22M61 75.5h22" stroke="#000" stroke-width="5"/>
+  </mask>
+  <g transform="rotate(45 50 50)">
+    <g fill="none" stroke="#0891b2" stroke-width="10" stroke-linecap="round">
+      <g mask="url(#ai-observability-under-top)">
+        <path d="M28 14V50A18 18 0 0 0 46 68H86"/>
+      </g>
+      <g mask="url(#ai-observability-under-bottom)">
+        <path d="M72 86V50A18 18 0 0 0 54 32H14"/>
+      </g>
+    </g>
+    <circle cx="14" cy="32" r="9"/>
+    <circle cx="86" cy="68" r="9"/>
+    <circle cx="50" cy="50" r="7"/>
+  </g>
 </svg>

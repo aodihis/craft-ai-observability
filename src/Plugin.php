@@ -8,7 +8,5 @@ use CraftCms\Cms\Plugin\Plugin as BasePlugin;
 
 class Plugin extends BasePlugin
 {
-    public function boot(): void
-    {
-    }
+    public function boot(): void {}
 }

@@ -23,7 +23,23 @@
         "allow-plugins": {
             "craftcms/plugin-installer": true,
             "yiisoft/yii2-composer": true,
-            "php-http/discovery": true
+            "php-http/discovery": true,
+            "carthage-software/mago": true
         }
+    },
+    "repositories": {
+        "lint-rules": {
+            "type": "path",
+            "url": "tools/lint-rules/php"
+        }
+    },
+    "require-dev": {
+        "aodihis/mago-rules": "@dev",
+        "carthage-software/mago": "^1.51"
+    },
+    "scripts": {
+        "lint": "mago lint --minimum-fail-level note",
+        "fmt": "mago fmt",
+        "fmt:check": "mago fmt --check"
     }
 }

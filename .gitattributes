@@ -1,0 +1,22 @@
+# Development files left out of `git archive` and Composer dist downloads.
+/.gitattributes     export-ignore
+/.gitignore         export-ignore
+/.gitmodules        export-ignore
+/.github            export-ignore
+/.editorconfig      export-ignore
+
+# Docs and agent instructions
+/docs               export-ignore
+AGENTS.md           export-ignore
+CLAUDE.md           export-ignore
+/.agents            export-ignore
+/.claude            export-ignore
+/.codegraph         export-ignore
+
+# Tooling and tests
+/tools              export-ignore
+/.mago              export-ignore
+/mago.toml          export-ignore
+/tests              export-ignore
+/phpunit.xml        export-ignore
+/phpunit.xml.dist   export-ignore

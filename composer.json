@@ -3,6 +3,11 @@
     "description": "AI observability for Craft CMS.",
     "type": "craft-plugin",
     "license": "MIT",
+    "keywords": ["craft", "craftcms", "ai", "observability", "opentelemetry", "langfuse", "anvia-lens"],
+    "support": {
+        "issues": "https://github.com/aodihis/craft-ai-observability/issues",
+        "source": "https://github.com/aodihis/craft-ai-observability"
+    },
     "require": {
         "php": "^8.5",
         "craftcms/cms": "^6.0.0-beta.1",

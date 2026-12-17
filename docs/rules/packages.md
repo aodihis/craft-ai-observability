@@ -6,16 +6,9 @@
 - Add a runtime dependency only when Craft or its dependencies don't already cover the need. It can conflict with other packages on the site.
 - Don't commit `composer.lock`. The site that installs the plugin decides the versions.
 
-## Shared lint rules
+## Lint rules
 
-`tools/lint-rules` is a git submodule. See [decision 0002](../decision/0002-shared-mago-lint-rules.md).
-
-```sh
-git submodule update --init
-composer install
-```
-
-Don't edit rules in place. Change them in `aodihis/lint-rules`, then bump the submodule.
+`tools/mago-rules` is a copy of the PHP rules from `aodihis/lint-rules`. See [decision 0005](../decision/0005-copy-mago-lint-rules.md).
 
 ## What gets shipped
 

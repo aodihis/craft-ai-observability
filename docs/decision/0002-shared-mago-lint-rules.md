@@ -1,9 +1,9 @@
 # 0002. Lint with Mago and the shared house rules
 
-- Status: Accepted
+- Status: Superseded
 - Date: 2026-12-17
 - Supersedes: none
-- Superseded by: none
+- Superseded by: [0005](0005-copy-mago-lint-rules.md)
 
 ## Context
 

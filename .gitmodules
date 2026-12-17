@@ -1,3 +1,0 @@
-[submodule "tools/lint-rules"]
-	path = tools/lint-rules
-	url = https://github.com/aodihis/lint-rules

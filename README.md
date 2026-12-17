@@ -66,16 +66,6 @@ PHP can't send data in the background by itself, so a worker does it. **Nothing 
 php artisan queue:work --queue=ai-observability
 ```
 
-On a live site, ask your host to keep this command running, for example with Supervisor.
-
-After you change a setting or update the plugin, run:
-
-```sh
-php artisan queue:restart
-```
-
-Then start the worker again if nothing restarts it for you.
-
 ## 5. Check it works
 
 Send a message to the Craft Assistant, then open your Langfuse or Lens project. The run appears there.

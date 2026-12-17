@@ -6,6 +6,7 @@ namespace aodihis\craftaiobservability\tests\Integration;
 
 use aodihis\craftaiobservability\Settings;
 use aodihis\craftaiobservability\Tracing\SpanExporterFactory;
+use OpenTelemetry\Contrib\Otlp\SpanExporter;
 use OpenTelemetry\SDK\Trace\SpanProcessor\SimpleSpanProcessor;
 use OpenTelemetry\SDK\Trace\TracerProvider;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -41,7 +42,11 @@ final class ExporterTest extends TestCase
                 'secretKey' => 'sk-test',
             ]);
 
-            $provider = new TracerProvider(new SimpleSpanProcessor(new SpanExporterFactory()->create($settings)));
+            $provider =
+                new TracerProvider(new SimpleSpanProcessor(new SpanExporter(new SpanExporterFactory()->transport(
+                    $settings,
+                ))));
+
             $provider->getTracer('test')->spanBuilder('chat gpt-test')->startSpan()->end();
             $provider->shutdown();
 

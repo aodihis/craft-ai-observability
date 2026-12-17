@@ -9,6 +9,7 @@ use aodihis\craftaiobservability\Tracing\TraceRecorder;
 use CraftCms\Cms\Plugin\Plugin as BasePlugin;
 use CraftCms\Cms\Plugin\PluginSettings;
 use Illuminate\Contracts\Auth\Factory;
+use Illuminate\Contracts\Bus\Dispatcher;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Queue\Events\JobAttempted;
 use Illuminate\Queue\Jobs\SyncJob;
@@ -47,7 +48,7 @@ class Plugin extends BasePlugin
         $this->app->singleton(TraceRecorder::class, static fn(Application $app): TraceRecorder => TraceRecorder::create(
             new TracerProvider(
                 new BatchSpanProcessor(
-                    $app->make(SpanExporterFactory::class)->create($settings),
+                    $app->make(SpanExporterFactory::class)->create($settings, $app->make(Dispatcher::class)),
                     Clock::getDefault(),
                     maxExportBatchSize: 64,
                     autoFlush: false,

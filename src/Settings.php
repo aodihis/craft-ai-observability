@@ -19,6 +19,8 @@ class Settings extends PluginSettings
 
     public bool $captureContent = false;
 
+    public ?string $queue = 'ai-observability';
+
     /** Langfuse when unset, null when the value isn't a supported platform. */
     public function platform(): ?Platform
     {
